@@ -1,0 +1,141 @@
+arxiv:
+  # 订阅类别 (ArXiv 类别代码)
+  categories:
+    - cs.AI           # 人工智能
+    - cs.CV           # 计算机视觉
+    - cs.LG           # 机器学习
+    - cs.CL           # 计算语言学
+    - cs.RO           # 机器人
+    - cs.CR           # 密码学与安全
+    - cs.NE           # 神经与进化计算
+  
+  # 搜索关键词
+  keywords:
+    include:
+      - "large language model"
+      - "vision language model"
+      - "multimodal"
+      - "transformer"
+      - "diffusion model"
+      - "generative ai"
+    exclude:
+      - "survey"
+      - "review"
+      - "position paper"
+  
+  # 作者过滤
+  authors:
+    include: []       # 关注的作者列表
+    exclude: []       # 排除的作者列表
+
+# 每日流水线配置
+daily:
+  # 定时任务 (cron 表达式)
+  schedule: "0 9 * * *"  # 每天早上 9 点
+  
+  # 抓取数量
+  max_papers: 50
+  
+  # 初筛阈值 (0-10)
+  min_score: 7.0
+  
+  # 评分权重
+  scoring:
+    innovation: 0.3   # 创新性
+    impact: 0.3       # 影响力
+    readability: 0.2  # 可读性
+    relevance: 0.2    # 相关性
+  
+  # 通知设置
+  notification:
+    enabled: true
+    min_score: 8.0    # 只通知高分论文
+    webhook: ""       # 可选: Webhook URL
+
+# AI 解析配置
+analysis:
+  # 解析深度
+  depth: "detailed"   # quick, detailed, comprehensive
+  
+  # 生成内容
+  generate:
+    summary: true     # 快速摘要
+    deep_dive: true   # 深度解析
+    critical: true    # 批判分析
+    concepts: true    # 术语提取
+  
+  # 语言设置
+  language: "zh-CN"   # 输出语言
+
+# Obsidian 配置
+obsidian:
+  enabled: true
+  vault_path: "/Users/username/Documents/Obsidian Vault"  # 修改为你的路径
+  
+  # 目录结构
+  structure:
+    inbox: "00 - Inbox"
+    papers: "01 - Papers"
+    concepts: "02 - Concepts"
+    reviews: "03 - Reviews"
+    meta: "99 - Meta"
+  
+  # 模板设置
+  templates:
+    paper: "assets/templates/paper-template.md"
+    concept: "assets/templates/concept-template.md"
+    daily: "assets/templates/daily-template.md"
+  
+  # 自动维护
+  auto_maintenance:
+    update_index: true      # 更新索引页
+    update_graph: true      # 更新概念图谱
+    daily_cleanup: true     # 每日清理
+
+# Zotero 配置
+zotero:
+  enabled: true
+  library_type: "user"      # user 或 group
+  library_id: ""            # 你的 library ID
+  api_key: ""               # 你的 API key (从 https://www.zotero.org/settings/keys 获取)
+  
+  # 同步设置
+  sync:
+    auto_import: true       # 自动导入
+    auto_tag: true          # 自动标签
+    link_pdf: true          # 关联 PDF
+  
+  # 收藏夹设置
+  collections:
+    default: "ArXiv Daily"
+    by_category: true       # 按类别分类
+
+# 存储配置
+storage:
+  # 本地缓存
+  cache_dir: "data/cache"
+  cache_duration: 7         # 天
+  
+  # 论文存储
+  papers_dir: "data/papers"
+  
+  # 日志
+  log_dir: "logs"
+  log_level: "INFO"
+
+# 高级设置
+advanced:
+  # 并发数
+  concurrency: 3
+  
+  # 重试次数
+  max_retries: 3
+  
+  # 超时设置
+  timeout: 30
+  
+  # 代理设置 (如果需要)
+  proxy:
+    enabled: false
+    http: "http://127.0.0.1:7890"
+    https: "http://127.0.0.1:7890"

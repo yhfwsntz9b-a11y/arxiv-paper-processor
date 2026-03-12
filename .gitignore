@@ -1,0 +1,53 @@
+# ArXiv Paper Processor
+
+*.pyc
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 虚拟环境
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志
+logs/
+*.log
+
+# 缓存
+data/cache/
+data/papers/*/analysis.json
+
+# 临时文件
+*.tmp
+*.temp
+
+# 配置文件 (敏感信息)
+config/config.yaml
+.env
+.env.local
+
+# 编译文件
+dist/
+build/
+*.egg-info/
+
+# 测试
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Obsidian (本地)
+.obsidian/
